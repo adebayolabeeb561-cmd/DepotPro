@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- WHY: makes the layout fit phone screens instead of being zoomed out -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DepotPro</title>
+
+    <!-- Inter: a clean, professional font. If it fails to load, the browser
+         falls back to the system font (see style.css). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- The whole app: sidebar on the left, main area on the right -->
+    <div class="app-shell">
+      <!-- ============ SIDEBAR ============ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <i data-lucide="shopping-cart"></i>
+          <div>
+            <div class="brand-name">DepotPro</div>
+            <div class="brand-tagline">Manage • Track • Grow</div>
+          </div>
+        </div>
+
+        <!-- Empty on purpose: main.js fills this from navigation.js,
+             so the menu is defined in ONE place. -->
+        <nav class="nav" id="nav"></nav>
+      </aside>
+
+      <!-- Dark layer behind the menu on phones. Clicking it closes the menu. -->
+      <div class="overlay" id="overlay"></div>
+
+      <!-- ============ MAIN AREA ============ -->
+      <div class="main">
+        <header class="topbar">
+          <!-- Hamburger button: hidden on desktop, visible on phones/tablets -->
+          <button class="menu-button" id="menu-button" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+
+          <!-- HONESTY NOTE: search is not built yet, so the input is disabled
+               and says so. We enable it when real search exists. -->
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input
+              type="text"
+              placeholder="Search (coming soon)"
+              disabled
+              title="Search will be added in a later phase"
+            />
+          </div>
+
+          <!-- Placeholder user. It becomes real after we build login. -->
+          <div class="user-chip">
+            <div class="avatar">A</div>
+            <div class="user-info">
+              <div class="user-name">Sample User</div>
+              <div class="user-role">Admin</div>
+            </div>
+          </div>
+        </header>
+
+        <!-- The current page is drawn into this element by pages.js -->
+        <main class="page" id="page"></main>
+        
+      </div>
+    </div>
+
+    <!-- Lucide: a free icon library. Any <i data-lucide="name"> becomes an icon.
+         Version is pinned so the icons don't change unexpectedly. -->
+    <script //src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+       
+
+    <!-- Chart.js: draws the charts. Version is pinned so it doesn't change
+         unexpectedly. It adds a global called "Chart" that our code uses. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    
+
+    <!-- type="module" lets our JS files import from each other.
+         It needs Live Server (see the instructions below). -->
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
